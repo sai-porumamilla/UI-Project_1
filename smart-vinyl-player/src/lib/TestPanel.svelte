@@ -1,7 +1,7 @@
 <script>
   // Project info + controls that stand in for physically using the player.
   import { player, MODES, now, speedLocked, setVolume, setMode, reachForTonearm, nearSideEnd } from './player.svelte.js'
-  import { discLabel, speedFor } from './records.js'
+  import { records, discLabel, speedFor } from './records.js'
   import Icon from './Icon.svelte'
   import { profiles } from './scenarios.js'
   import ModeIcon from './ModeIcon.svelte'
@@ -25,10 +25,15 @@
         <li><b>Reach for tonearm</b>: simulates a hand near the arm while the needle is down. The display asks you to tap pause instead.</li>
         <li><b>Owner profile</b>: loads one of four owners' sensor readings, collection and listening history into the phone app.</li>
         <li><b>Scrubbing</b>: in 33⅓ or 45 mode, dragging the scrub bar, ±10 s or tapping a lyric makes the automatic tonearm lift, swing to that spot on the record and lower again.</li>
-        <li><b>Skip to end of side</b>: jumps to the last few seconds of the side so you can see the flip / swap-disc prompt without waiting. Ctrl is a 2-disc album (Sides A–D); The Lo-Fis has Sides A and B.</li>
+        <li><b>Skip to end of side</b>: jumps to the last few seconds of the side so you can see the flip / swap-disc prompt without waiting. The Wake is a 2-disc album (Sides A–D); Crawford Street has Sides A and B.</li>
         <li>Leave the Now Playing screen untouched for 8 s and it fades to the album art.</li>
       </ul>
     {/if}
+    <p class="dim">
+      Music:
+      {#each records as r, i}{i ? ' and ' : ''}<a href={r.source} target="_blank" rel="noreferrer">{r.title}</a> (<a href={r.license.url} target="_blank" rel="noreferrer">{r.license.name}</a>){/each}
+      by Josh Woodward. Songs joined into one file per album, re-encoded and split into sides for this demo. Crawford Street leaves out two songs.
+    </p>
   </div>
 
   <div class="group">

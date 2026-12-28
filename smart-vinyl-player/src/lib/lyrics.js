@@ -22,6 +22,7 @@ export function lineAt(lines, time) {
 const cache = new Map()
 
 export function fetchLyrics(id) {
+  if (!id) return Promise.resolve([])
   if (!cache.has(id)) {
     cache.set(
       id,

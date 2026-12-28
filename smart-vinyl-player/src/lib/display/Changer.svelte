@@ -142,6 +142,7 @@
   }
   .disc-group {
     flex: 1;
+    min-width: 0;
   }
   .disc-label {
     display: block;
@@ -151,7 +152,7 @@
   }
   .sides {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* a long song title must not push Side D off screen */
     gap: 8px;
   }
   .side,
