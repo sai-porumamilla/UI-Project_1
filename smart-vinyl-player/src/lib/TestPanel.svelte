@@ -83,14 +83,21 @@
     flex-direction: column;
     gap: 8px;
   }
-  .panel.wide {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
-    gap: 28px;
-    align-items: start;
+  @media (width >= 1180px) {
+    .panel.wide {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .wide h2 {
+      margin-top: 0;
+    }
   }
-  .wide h2 {
-    margin-top: 0;
+  @media (width < 420px) {
+    .panel .modes {
+      grid-template-columns: 1fr;
+    }
   }
   .panel {
     padding: 20px;

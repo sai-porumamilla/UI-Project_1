@@ -5,7 +5,8 @@
   import TestPanel from './lib/TestPanel.svelte'
   import { now } from './lib/player.svelte.js'
 
-  let view = $state('display')
+  let view = $state(matchMedia('(width < 640px)').matches ? 'phone' : 'display')
+  let deviceWidth = $state(720)
   // Buttons take their color from the artwork of the record on the platter.
   $effect(() => document.documentElement.style.setProperty('--art-color', now().record.color))
   const showDisplay = $derived(view !== 'phone')
@@ -29,7 +30,7 @@
   <main>
     <section class="device">
       <span class="tag">{tag[view]}</span>
-      <div class="devices">
+      <div class="devices" bind:clientWidth={deviceWidth} style:--device-width={deviceWidth}>
         {#if showDisplay}<PlayerDisplay />{/if}
         {#if showPhone}<PhoneApp />{/if}
       </div>
@@ -69,7 +70,7 @@
 
 <style>
   .page {
-    width: 1180px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: 24px;
     box-sizing: border-box;
@@ -102,13 +103,16 @@
     color: var(--on-accent);
   }
   .page.both {
-    width: 1240px;
+    max-width: 1240px;
   }
   .both main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .devices {
+    width: 100%;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: flex-start;
     gap: 40px;
   }
@@ -144,5 +148,29 @@
   figcaption {
     max-width: 320px;
     font-size: 13px;
+  }
+
+  @media (width < 1180px) {
+    main {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 720px;
+      margin: auto;
+    }
+  }
+  @media (width < 640px) {
+    .page {
+      padding: 14px;
+    }
+    .switch button {
+      padding: 10px 8px;
+      font-size: 13px;
+    }
+    figure {
+      flex-direction: column;
+      max-width: 100%;
+    }
+    figure svg {
+      max-width: 100%;
+    }
   }
 </style>

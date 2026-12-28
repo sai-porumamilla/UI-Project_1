@@ -143,6 +143,7 @@
   .phone {
     position: relative;
     width: 380px;
+    zoom: min(1, var(--device-width) / 380);
     aspect-ratio: 1 / 1.41;
     display: flex;
     flex-direction: column;
@@ -459,5 +460,24 @@
   }
   nav button.on {
     color: #fff;
+  }
+
+  @media (width < 1180px) {
+    .now {
+      gap: 4px;
+    }
+    .ctl {
+      width: 44px;
+      height: 44px;
+    }
+    .vol input {
+      padding-block: 14px;
+      background-clip: content-box;
+    }
+    .song-bar {
+      padding-block: 12px;
+      background-clip: content-box;
+      margin-block: 6px -12px;
+    }
   }
 </style>

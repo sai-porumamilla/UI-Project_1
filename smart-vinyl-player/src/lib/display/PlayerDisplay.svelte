@@ -224,6 +224,7 @@
     --glow: color-mix(in oklab, var(--art-color), white 35%); /* follows the artwork */
     position: relative;
     width: 720px;
+    zoom: min(1, var(--device-width) / 720);
     aspect-ratio: 1.41;
     overflow: hidden;
     border-radius: 18px;
@@ -600,6 +601,62 @@
   @supports (color: oklch(from red l c h)) {
     .screen {
       --glow: oklch(from var(--art-color) 0.72 0.13 h);
+    }
+  }
+
+  @media (width < 1180px) {
+    .scrub-wrap {
+      display: flow-root;
+    }
+    .scrub {
+      padding-block: 24px;
+      background-clip: content-box;
+      margin-block: -24px;
+    }
+  }
+  @media (width < 640px) {
+    .screen :global(.picker) {
+      width: 500px;
+      zoom: 1.34;
+    }
+    .screen :global(.picker .side) {
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      text-align: center;
+    }
+    .screen :global(.picker .first) {
+      display: none;
+    }
+    nav button,
+    .chip {
+      font-size: 20px;
+      padding: 12px;
+    }
+    .disc-wrap {
+      zoom: 0.7;
+    }
+    .meta {
+      font-size: 22px;
+    }
+    h2 {
+      line-height: 1.2;
+    }
+    .eyebrow,
+    .dim,
+    .times,
+    footer {
+      font-size: 19px;
+    }
+    .controls button,
+    .mini button,
+    .mini button.big {
+      width: 72px;
+      height: 72px;
+    }
+    .controls button.big {
+      width: 92px;
+      height: 92px;
     }
   }
 </style>
